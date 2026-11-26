@@ -222,6 +222,9 @@ export const APCA_THRESHOLDS_LIGHT: APCAThresholdConfig = {
   compound: 45,    // Overlay backgrounds — warm cream + overlay tint eats more headroom
 };
 
+/** APCA Non-Text floor (Lc ≥ 30) — icons, control borders, focus rings. */
+export const APCA_NON_TEXT = 30;
+
 /**
  * Primary syntax elements that require higher contrast (Lc ≥ 75).
  * These are high-frequency semantic tokens you read constantly while coding.

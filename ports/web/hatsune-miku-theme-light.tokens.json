@@ -81,11 +81,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.39215686274509803,
-            0.41568627450980394,
-            0.42745098039215684
+            0.5450980392156862,
+            0.5568627450980392,
+            0.5647058823529412
           ],
-          "hex": "#646A6D"
+          "hex": "#8B8E90"
         },
         "$description": "Lowest-emphasis text that remains readable on the content surface."
       },
@@ -105,11 +105,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.39215686274509803,
-            0.41568627450980394,
-            0.42745098039215684
+            0.592156862745098,
+            0.5607843137254902,
+            0.5529411764705883
           ],
-          "hex": "#646A6D"
+          "hex": "#978F8D"
         },
         "$description": "Placeholder text in form fields."
       },
@@ -118,11 +118,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.4588235294117647,
-              0.2196078431372549,
-              0.14901960784313725
+              0.39215686274509803,
+              0.41568627450980394,
+              0.42745098039215684
             ],
-            "hex": "#753826"
+            "hex": "#646A6D"
           },
           "$description": "Secondary descriptions and labels on navigation and structural chrome."
         }
@@ -132,11 +132,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.4588235294117647,
-              0.2196078431372549,
-              0.14901960784313725
+              0.39215686274509803,
+              0.41568627450980394,
+              0.42745098039215684
             ],
-            "hex": "#753826"
+            "hex": "#646A6D"
           },
           "$description": "Secondary descriptions and labels on floating and elevated surfaces."
         }
@@ -471,37 +471,37 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.25098039215686274,
-            0.4627450980392157,
-            0.4745098039215686
+            0.3411764705882353,
+            0.5607843137254902,
+            0.5725490196078431
           ],
-          "hex": "#407679"
+          "hex": "#578F92"
         },
-        "$description": "Syntax comment foreground; hue-preserving lightness adjustment to meet Web AA on the content surface."
+        "$description": "Tonic whisper 210° — her voice between the lines"
       },
       "commentDoc": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.25098039215686274,
-            0.4627450980392157,
-            0.4745098039215686
+            0.28627450980392155,
+            0.5019607843137255,
+            0.5137254901960784
           ],
-          "hex": "#407679"
+          "hex": "#498083"
         },
-        "$description": "Syntax comment doc foreground; hue-preserving lightness adjustment to meet Web AA on the content surface."
+        "$description": "Tonic soft 210° — her voice, visibly cyan"
       },
       "punctuation": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
             0,
-            0.47843137254901963,
-            0.5019607843137255
+            0.5294117647058824,
+            0.5568627450980392
           ],
-          "hex": "#007A80"
+          "hex": "#00878E"
         },
-        "$description": "Syntax punctuation foreground; hue-preserving lightness adjustment to meet Web AA on the content surface."
+        "$description": "Tonic structure 210° — connective tissue, the rhythm between notes"
       },
       "variableLanguage": {
         "$value": {
@@ -583,11 +583,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7019607843137254,
-            0.3411764705882353,
-            0.3686274509803922
+            0.9411764705882353,
+            0.4196078431372549,
+            0.4745098039215686
           ],
-          "hex": "#B3575E"
+          "hex": "#F06B79"
         },
         "$description": "Keyboard focus indicator."
       }
@@ -597,11 +597,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7019607843137254,
-            0.3411764705882353,
-            0.3686274509803922
+            0.9411764705882353,
+            0.4196078431372549,
+            0.4745098039215686
           ],
-          "hex": "#B3575E"
+          "hex": "#F06B79"
         },
         "$description": "Keyboard focus ring on any theme surface."
       }
@@ -677,10 +677,10 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.4745098039215686,
-            0.32941176470588235
+            0.5411764705882353,
+            0.38823529411764707
           ],
-          "hex": "#007954"
+          "hex": "#008A63"
         },
         "$description": "Successful or positive status foreground on the content surface."
       },
@@ -713,10 +713,10 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.44313725490196076,
-            0.4980392156862745
+            0.5215686274509804,
+            0.5843137254901961
           ],
-          "hex": "#00717F"
+          "hex": "#008595"
         },
         "$description": "Informational status foreground on the content surface."
       }
@@ -782,11 +782,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.7019607843137254,
-              0.3411764705882353,
-              0.3686274509803922
+              0.9411764705882353,
+              0.4196078431372549,
+              0.4745098039215686
             ],
-            "hex": "#B3575E"
+            "hex": "#F06B79"
           },
           "$description": "Focused interactive border."
         }
@@ -849,11 +849,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.12941176470588237,
-                0.07450980392156863,
-                0.06666666666666667
+                1,
+                0.9607843137254902,
+                0.8784313725490196
               ],
-              "hex": "#211311"
+              "hex": "#FFF5E0"
             },
             "$description": "Default action text."
           },
@@ -861,11 +861,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.12941176470588237,
-                0.07450980392156863,
-                0.06666666666666667
+                1,
+                0.9607843137254902,
+                0.8784313725490196
               ],
-              "hex": "#211311"
+              "hex": "#FFF5E0"
             },
             "$description": "Hovered action text."
           },
@@ -873,11 +873,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.12941176470588237,
-                0.07450980392156863,
-                0.06666666666666667
+                1,
+                0.9607843137254902,
+                0.8784313725490196
               ],
-              "hex": "#211311"
+              "hex": "#FFF5E0"
             },
             "$description": "Pressed action text."
           },
@@ -899,11 +899,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.43529411764705883,
-                0.5176470588235295,
-                0.5568627450980392
+                0.9098039215686274,
+                0.5254901960784314,
+                0.5490196078431373
               ],
-              "hex": "#6F848E"
+              "hex": "#E8868C"
             },
             "$description": "Default action boundary."
           },
@@ -911,11 +911,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.7019607843137254,
-                0.3411764705882353,
-                0.3686274509803922
+                0.9411764705882353,
+                0.4196078431372549,
+                0.4745098039215686
               ],
-              "hex": "#B3575E"
+              "hex": "#F06B79"
             },
             "$description": "Focused action border."
           }
@@ -1001,11 +1001,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.12941176470588237,
-                0.07450980392156863,
-                0.06666666666666667
+                0.996078431372549,
+                0.9803921568627451,
+                0.9411764705882353
               ],
-              "hex": "#211311"
+              "hex": "#FEFAF0"
             },
             "$description": "Pressed action text."
           },
@@ -1039,11 +1039,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.7019607843137254,
-                0.3411764705882353,
-                0.3686274509803922
+                0.9411764705882353,
+                0.4196078431372549,
+                0.4745098039215686
               ],
-              "hex": "#B3575E"
+              "hex": "#F06B79"
             },
             "$description": "Focused action border."
           }
@@ -1094,11 +1094,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.43529411764705883,
-              0.5176470588235295,
-              0.5568627450980392
+              0.6431372549019608,
+              0.6980392156862745,
+              0.7254901960784313
             ],
-            "hex": "#6F848E"
+            "hex": "#A4B2B9"
           },
           "$description": "Default form field border."
         },
@@ -1118,11 +1118,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.7019607843137254,
-              0.3411764705882353,
-              0.3686274509803922
+              0.9411764705882353,
+              0.4196078431372549,
+              0.4745098039215686
             ],
-            "hex": "#B3575E"
+            "hex": "#F06B79"
           },
           "$description": "Focused form field border."
         },

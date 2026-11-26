@@ -35,7 +35,7 @@ Read `docs/DESIGN.md` (dark) for all design rules: the twelve-tone hue system, t
 
 Validated by `npm run readability` (every registered theme). Inspect a single theme with `npm run readability -- --theme themes/<file>.json` (add `--verbose` for full results).
 Portable palette: `npm run readability:ports` (APCA + CVD for core fg/bg pairs shared by all ports).
-Web semantic pairs: `npm run readability:web` (WCAG text, syntax, action, boundary, and focus checks).
+Web semantic pairs: `npm run readability:web` (APCA text, syntax, action, boundary, and focus checks, matching VS Code thresholds).
 
 ## Numeric Truth
 

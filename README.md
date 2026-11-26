@@ -132,7 +132,7 @@ npm run build:ports        # Web + terminal/editor ports
 npm run readability        # Validate every registered theme
 npm run readability -- --theme themes/<file>.json  # Inspect one theme (--verbose for details)
 npm run readability:ports  # Validate portable colors and port contracts
-npm run readability:web    # Inspect Web contracts and WCAG 2.2 pairs
+npm run readability:web    # Inspect Web contracts and APCA pairs
 ```
 
 ## License

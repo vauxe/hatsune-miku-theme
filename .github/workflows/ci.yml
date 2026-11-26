@@ -37,5 +37,5 @@ jobs:
       - name: Readability gate — ports
         run: npm run readability:ports
 
-      - name: Readability gate — Web contracts + WCAG 2.2 pairs
+      - name: Readability gate — Web contracts + APCA pairs
         run: npm run readability:web

@@ -11,9 +11,14 @@ import {
   withOpacity,
   type Polarity,
 } from '../tokens';
-import type { SemanticRole, SemanticTokens } from '../tokens/types';
-import { hex } from '../tokens/role';
-import Color from 'colorjs.io';
+import type { SemanticTokens } from '../tokens/types';
+import { getAPCAContrast } from '../tools/readability-color';
+import {
+  APCA_NON_TEXT,
+  APCA_THRESHOLDS,
+  APCA_THRESHOLDS_LIGHT,
+  type APCAThresholdConfig,
+} from '../tools/readability-constants';
 
 import { flattenEmbeddedAlpha } from './shared';
 
@@ -161,15 +166,29 @@ function color(value: string, description: string): WebColorSource {
   return { value, description };
 }
 
+export function webApcaThresholds(polarity: Polarity): APCAThresholdConfig {
+  return polarity === 'dark' ? APCA_THRESHOLDS : APCA_THRESHOLDS_LIGHT;
+}
+
+export function webSyntaxApcaFloor(
+  name: keyof SemanticTokens['syntax'],
+  thresholds: APCAThresholdConfig,
+): number {
+  if (name === 'comment' || name === 'commentDoc') return thresholds.tertiary;
+  if (name === 'punctuation') return thresholds.secondary;
+  return thresholds.primary;
+}
+
 function createWebColorContract(t: SemanticTokens, variant: Polarity) {
+  const thresholds = webApcaThresholds(variant);
   const focusRing = accessibleAcrossSurfaces(
     'focus.ring',
     [
       t.ui.activeBorder.hex,
+      t.ui.cursor.hex,
       t.ui.badgeBackground.hex,
       t.ui.errorForeground.hex,
       t.ui.border.hex,
-      t.ui.cursor.hex,
     ],
     [
       t.ui.backgroundVoid.hex,
@@ -177,7 +196,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
       t.ui.backgroundHouse.hex,
       t.ui.backgroundFloat.hex,
     ],
-    3,
+    APCA_NON_TEXT,
   );
   const structuralBorder = variant === 'dark'
     ? withOpacity(t.ui.border.hex, opacity.medium)
@@ -185,6 +204,28 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
   const subtleStructuralBorder = variant === 'dark'
     ? withOpacity(t.ui.borderSubtle.hex, opacity.light)
     : t.ui.borderSubtle.hex;
+  const fieldBorderDefault = accessibleColor(
+    'field.border.default',
+    [
+      t.interactive.input.border.default,
+      t.interactive.input.border.hover,
+      t.ui.border.hex,
+      t.ui.accentPrimary.hex,
+    ],
+    t.interactive.input.background.default,
+    APCA_NON_TEXT,
+  );
+  const fieldBorderHover = accessibleColor(
+    'field.border.hover',
+    [
+      t.interactive.input.border.hover,
+      t.interactive.input.border.active,
+      t.ui.accentSecondary.hex,
+      t.ui.foreground.hex,
+    ].filter(candidate => candidate !== fieldBorderDefault),
+    t.interactive.input.background.default,
+    APCA_NON_TEXT,
+  );
   return {
     surface: {
       page: color(t.ui.backgroundVoid.hex, 'Page background outside primary content.'),
@@ -203,7 +244,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'text.subtle',
           [t.ui.foregroundSubtle.hex, t.ui.foregroundMuted.hex, t.ui.foreground.hex],
           t.ui.background.hex,
-          4.5,
+          thresholds.tertiary,
         ),
         'Lowest-emphasis text that remains readable on the content surface.',
       ),
@@ -213,7 +254,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'text.placeholder',
           [t.ui.placeholder.hex, t.ui.foregroundMuted.hex, t.ui.foreground.hex],
           t.interactive.input.background.default,
-          4.5,
+          thresholds.tertiary,
         ),
         'Placeholder text in form fields.',
       ),
@@ -223,7 +264,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
             'text.onChrome.secondary',
             [t.ui.foregroundMuted.hex, t.ui.foreground.hex],
             t.ui.backgroundHouse.hex,
-            4.5,
+            thresholds.secondary,
           ),
           'Secondary descriptions and labels on navigation and structural chrome.',
         ),
@@ -234,13 +275,13 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
             'text.onOverlay.secondary',
             [t.ui.foregroundMuted.hex, t.ui.foreground.hex],
             t.ui.backgroundFloat.hex,
-            4.5,
+            thresholds.secondary,
           ),
           'Secondary descriptions and labels on floating and elevated surfaces.',
         ),
       },
     },
-    syntax: createWebSyntaxColors(t, variant),
+    syntax: createWebSyntaxColors(t, thresholds),
     accent: {
       primary: color(t.ui.accentPrimary.hex, 'Primary brand and engagement accent.'),
       secondary: color(t.ui.accentSecondary.hex, 'Emphasized brand accent.'),
@@ -272,7 +313,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'status.success',
           [t.status.success.hex, t.git.added.hex, t.terminal.green.hex],
           t.ui.background.hex,
-          4.5,
+          thresholds.secondary,
         ),
         'Successful or positive status foreground on the content surface.',
       ),
@@ -281,7 +322,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'status.warning',
           [t.status.warning.hex, t.git.modified.hex, t.terminal.yellow.hex],
           t.ui.background.hex,
-          4.5,
+          thresholds.secondary,
         ),
         'Warning or caution status foreground on the content surface.',
       ),
@@ -290,7 +331,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'status.error',
           [t.status.error.hex, t.ui.errorForeground.hex, t.git.deleted.hex],
           t.ui.background.hex,
-          4.5,
+          thresholds.secondary,
         ),
         'Error or destructive status foreground on the content surface.',
       ),
@@ -299,7 +340,7 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
           'status.info',
           [t.status.info.hex, t.ui.accentSecondary.hex, t.git.stageModified.hex],
           t.ui.background.hex,
-          4.5,
+          thresholds.secondary,
         ),
         'Informational status foreground on the content surface.',
       ),
@@ -318,8 +359,8 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
       },
     },
     action: {
-      primary: componentColors(t, t.interactive.button, 'action.primary', focusRing),
-      secondary: componentColors(t, t.interactive.buttonSecondary, 'action.secondary', focusRing),
+      primary: componentColors(t, t.interactive.button, 'action.primary', focusRing, thresholds),
+      secondary: componentColors(t, t.interactive.buttonSecondary, 'action.secondary', focusRing, thresholds),
     },
     field: {
       background: color(t.interactive.input.background.default, 'Form field surface.'),
@@ -328,16 +369,8 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
         disabled: color(t.interactive.input.foreground.disabled, 'Disabled form field text.'),
       },
       border: {
-        default: color(
-          accessibleColor(
-            'field.border.default',
-            [t.interactive.input.border.default, t.ui.border.hex],
-            t.interactive.input.background.default,
-            3,
-          ),
-          'Default form field border.',
-        ),
-        hover: color(t.interactive.input.border.hover, 'Hovered form field border.'),
+        default: color(fieldBorderDefault, 'Default form field border.'),
+        hover: color(fieldBorderHover, 'Hovered form field border.'),
         focus: color(focusRing, 'Focused form field border.'),
         disabled: color(t.interactive.input.border.disabled, 'Disabled form field border.'),
       },
@@ -345,33 +378,9 @@ function createWebColorContract(t: SemanticTokens, variant: Polarity) {
   };
 }
 
-function huePreservingSyntaxColor(
-  role: SemanticRole,
-  label: string,
-  background: string,
-  polarity: Polarity,
-  minimum: number,
-): WebColorSource | undefined {
-  if (contrastRatio(role.hex, background) >= minimum) return undefined;
-  const step = polarity === 'light' ? -0.0005 : 0.0005;
-  let jz = role.jzczhz.Jz;
-  for (let i = 0; i < 400; i++) {
-    jz = Math.min(0.220, Math.max(0.005, jz + step));
-    const candidate = hex({ Jz: jz, Cz: role.jzczhz.Cz, hz: role.jzczhz.hz });
-    if (contrastRatio(candidate, background) >= minimum) {
-      return color(
-        candidate,
-        `Syntax ${label} foreground; hue-preserving lightness adjustment to meet Web AA on the content surface.`,
-      );
-    }
-    if (jz === 0.005 || jz === 0.220) break;
-  }
-  return undefined;
-}
-
 function createWebSyntaxColors(
   t: SemanticTokens,
-  polarity: Polarity,
+  thresholds: APCAThresholdConfig,
 ): { [K in keyof SemanticTokens['syntax']]: WebColorSource } {
   type SyntaxName = keyof SemanticTokens['syntax'];
   type SyntaxRole = SemanticTokens['syntax'][SyntaxName];
@@ -380,25 +389,24 @@ function createWebSyntaxColors(
       const label = String(name)
         .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
         .toLowerCase();
-      const tuned = huePreservingSyntaxColor(role, label, t.ui.background.hex, polarity, 4.5);
+      const minimum = webSyntaxApcaFloor(name, thresholds);
       return [
         name,
         accessibleCandidate(
           `syntax.${String(name)}`,
           [
             color(role.hex, role.description),
-            ...(tuned ? [tuned] : []),
             color(
               t.ui.foregroundMuted.hex,
-              `Syntax ${label} foreground; uses the secondary text fallback to meet Web AA on the content surface.`,
+              `Syntax ${label} foreground; uses the secondary text fallback to meet APCA contrast on the content surface.`,
             ),
             color(
               t.ui.foreground.hex,
-              `Syntax ${label} foreground; uses the primary text fallback to meet Web AA on the content surface.`,
+              `Syntax ${label} foreground; uses the primary text fallback to meet APCA contrast on the content surface.`,
             ),
           ],
           t.ui.background.hex,
-          4.5,
+          minimum,
         ),
       ];
     }),
@@ -410,6 +418,7 @@ function componentColors(
   component: SemanticTokens['interactive']['button'],
   name: string,
   focusRing: string,
+  thresholds: APCAThresholdConfig,
 ) {
   // VS Code can blend component tints into a known container. Portable Web
   // actions can move between any public surface, so publish the same visual
@@ -431,7 +440,7 @@ function componentColors(
       t.decorative.blouseWhite,
     ],
     background[state],
-    4.5,
+    thresholds.tertiary,
   );
   return {
     background: {
@@ -450,9 +459,15 @@ function componentColors(
       default: color(
         accessibleColor(
           `${name}.border.default`,
-          [component.border.default, t.ui.border.hex],
+          [
+            component.border.default,
+            component.border.hover,
+            t.ui.border.hex,
+            t.interactive.input.border.hover,
+            t.ui.accentPrimary.hex,
+          ],
           t.ui.background.hex,
-          3,
+          APCA_NON_TEXT,
         ),
         'Default action boundary.',
       ),
@@ -483,19 +498,19 @@ function accessibleCandidate<T extends { value: string }>(
 ): T {
   const uniqueCandidates = [...new Map(candidates.map(candidate => [candidate.value, candidate])).values()];
   for (const candidate of uniqueCandidates) {
-    const ratio = contrastRatio(candidate.value, background);
-    if (ratio >= minimum) return candidate;
+    const lc = apcaContrast(candidate.value, background);
+    if (lc >= minimum) return candidate;
   }
   const measured = uniqueCandidates.map(candidate => {
-    const ratio = contrastRatio(candidate.value, background);
-    return `${candidate.value}=${ratio.toFixed(2)}`;
+    const lc = apcaContrast(candidate.value, background);
+    return `${candidate.value}=Lc ${lc.toFixed(1)}`;
   });
-  throw new Error(`${name} has no color meeting ${minimum}: ${measured.join(', ')}`);
+  throw new Error(`${name} has no color meeting APCA Lc ${minimum}: ${measured.join(', ')}`);
 }
 
-function contrastRatio(foreground: string, background: string): number {
+function apcaContrast(foreground: string, background: string): number {
   const effectiveForeground = flattenEmbeddedAlpha(foreground, background);
-  return new Color(effectiveForeground).contrast(new Color(background), 'WCAG21');
+  return Math.abs(getAPCAContrast(effectiveForeground, background).lc);
 }
 
 function accessibleAcrossSurfaces(
@@ -506,10 +521,10 @@ function accessibleAcrossSurfaces(
 ): string {
   const uniqueCandidates = [...new Set(candidates)];
   for (const candidate of uniqueCandidates) {
-    const passes = surfaces.every(surface => contrastRatio(candidate, surface) >= minimum);
+    const passes = surfaces.every(surface => apcaContrast(candidate, surface) >= minimum);
     if (passes) return candidate;
   }
-  throw new Error(`${name} has no color meeting ${minimum} on every Web surface`);
+  throw new Error(`${name} has no color meeting APCA Lc ${minimum} on every Web surface`);
 }
 
 function toDtcgColor(value: string): DtcgColorValue {

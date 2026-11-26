@@ -5,11 +5,15 @@ import Color from 'colorjs.io';
 import { createWorkbenchColors } from '../theme';
 import { flagship, themes } from '../registry';
 import { opacity, parseHex, selectionAlpha, type Polarity } from '../tokens';
+import { getAPCAContrast } from '../tools/readability-color';
+import { APCA_NON_TEXT } from '../tools/readability-constants';
 import { flattenEmbeddedAlpha } from './shared';
 import { createWebPreview } from './web-preview';
 import {
   createWebCss,
   createWebTokenDocument,
+  webApcaThresholds,
+  webSyntaxApcaFloor,
 } from './web';
 
 const tokensFor = (polarity: Polarity) => flagship(polarity).tokens;
@@ -56,13 +60,6 @@ describe('web design token port', () => {
         const resolved = syntax[name];
         if (resolved.$value.hex === source.hex) {
           assert.equal(resolved.$description, source.description);
-        } else if (/hue-preserving lightness adjustment/.test(resolved.$description)) {
-          assert.notEqual(resolved.$value.hex, source.hex);
-          assert.notEqual(resolved.$value.hex, tokens.ui.foregroundMuted.hex);
-          const sourceHue = parseHex(source.hex).hz;
-          const resolvedHue = parseHex(resolved.$value.hex).hz;
-          const hueDiff = Math.abs(((resolvedHue - sourceHue + 540) % 360) - 180);
-          assert.ok(hueDiff < 5, `${theme.slug} syntax.${name} shifted hue by ${hueDiff.toFixed(1)}°`);
         } else if (resolved.$value.hex === tokens.ui.foregroundMuted.hex) {
           assert.match(resolved.$description, /secondary text fallback/);
         } else {
@@ -78,6 +75,7 @@ describe('web design token port', () => {
       const theme = themes.find(entry => entry.slug === slug);
       assert.ok(theme, `missing theme ${slug}`);
       const web = createWebTokenDocument(theme.tokens, theme.polarity).color;
+      const thresholds = webApcaThresholds(theme.polarity);
 
       for (const name of ['comment', 'commentDoc', 'punctuation'] as const) {
         const token = web.syntax[name];
@@ -91,7 +89,12 @@ describe('web design token port', () => {
           parsed.Cz >= 0.02,
           `${slug} syntax.${name} lost chromatic saturation (Cz=${parsed.Cz.toFixed(4)})`,
         );
-        assertContrast(`${slug} syntax.${name}`, token.$value, web.surface.content.$value, 4.5);
+        assertContrast(
+          `${slug} syntax.${name}`,
+          token.$value,
+          web.surface.content.$value,
+          webSyntaxApcaFloor(name, thresholds),
+        );
       }
     }
   });
@@ -252,22 +255,23 @@ describe('web design token port', () => {
     }
   });
 
-  it('keeps Web text, syntax, action, boundary, and focus pairs at WCAG 2.2 AA', () => {
+  it('keeps Web text, syntax, action, boundary, and focus pairs on the VS Code APCA thresholds', () => {
     for (const theme of themes) {
       const variant = theme.slug;
       const tokens = theme.tokens;
+      const thresholds = webApcaThresholds(theme.polarity);
       const web = createWebTokenDocument(tokens, theme.polarity).color;
 
       assertContrastPairs(variant, [
-        ['text.secondary on content', web.text.secondary.$value, web.surface.content.$value, 4.5],
-        ['text.subtle on content', web.text.subtle.$value, web.surface.content.$value, 4.5],
-        ['text.secondary on page', web.text.secondary.$value, web.surface.page.$value, 4.5],
-        ['text.onChrome.secondary', web.text.onChrome.secondary.$value, web.surface.chrome.$value, 4.5],
-        ['text.onOverlay.secondary', web.text.onOverlay.secondary.$value, web.surface.overlay.$value, 4.5],
-        ['text.placeholder in field', web.text.placeholder.$value, web.field.background.$value, 4.5],
-        ['accent.secondary on page', web.accent.secondary.$value, web.surface.page.$value, 4.5],
-        ['accent.secondary on chrome', web.accent.secondary.$value, web.surface.chrome.$value, 4.5],
-        ['link.default on overlay', web.link.default.$value, web.surface.overlay.$value, 4.5],
+        ['text.secondary on content', web.text.secondary.$value, web.surface.content.$value, thresholds.secondary],
+        ['text.subtle on content', web.text.subtle.$value, web.surface.content.$value, thresholds.tertiary],
+        ['text.secondary on page', web.text.secondary.$value, web.surface.page.$value, thresholds.secondary],
+        ['text.onChrome.secondary', web.text.onChrome.secondary.$value, web.surface.chrome.$value, thresholds.secondary],
+        ['text.onOverlay.secondary', web.text.onOverlay.secondary.$value, web.surface.overlay.$value, thresholds.secondary],
+        ['text.placeholder in field', web.text.placeholder.$value, web.field.background.$value, thresholds.tertiary],
+        ['accent.secondary on page', web.accent.secondary.$value, web.surface.page.$value, thresholds.secondary],
+        ['accent.secondary on chrome', web.accent.secondary.$value, web.surface.chrome.$value, thresholds.secondary],
+        ['link.default on overlay', web.link.default.$value, web.surface.overlay.$value, thresholds.secondary],
       ]);
 
       for (const surface of surfaces) {
@@ -275,7 +279,7 @@ describe('web design token port', () => {
           `${variant} text.primary on ${surface}`,
           web.text.primary.$value,
           web.surface[surface].$value,
-          4.5,
+          thresholds.primary,
         );
       }
 
@@ -284,7 +288,7 @@ describe('web design token port', () => {
           `${variant} link.${name}`,
           web.link[name].$value,
           web.surface.content.$value,
-          4.5,
+          thresholds.secondary,
         );
       }
 
@@ -293,16 +297,16 @@ describe('web design token port', () => {
           `${variant} status.${name}`,
           web.status[name].$value,
           web.surface.content.$value,
-          4.5,
+          thresholds.secondary,
         );
       }
 
-      for (const [name, syntax] of Object.entries(web.syntax)) {
+      for (const [name, syntax] of Object.entries(web.syntax) as Array<[keyof typeof tokens.syntax, { $value: ColorValue }]>) {
         assertContrast(
-          `${variant} syntax.${name}`,
+          `${variant} syntax.${String(name)}`,
           syntax.$value,
           web.surface.content.$value,
-          4.5,
+          webSyntaxApcaFloor(name, thresholds),
         );
       }
 
@@ -313,23 +317,29 @@ describe('web design token port', () => {
             `${variant} action.${kind}.${state}`,
             action.foreground[state].$value,
             action.background[state].$value,
-            4.5,
+            thresholds.tertiary,
           );
         }
         assertContrast(
           `${variant} action.${kind}.boundary`,
           action.border.default.$value,
           web.surface.content.$value,
-          3,
+          APCA_NON_TEXT,
         );
       }
+
+      assert.notEqual(
+        web.field.border.hover.$value.hex,
+        web.field.border.default.$value.hex,
+        `${variant} field.border.hover must differ from field.border.default`,
+      );
 
       for (const state of ['default', 'hover', 'focus'] as const) {
         assertContrast(
           `${variant} field.border.${state}`,
           web.field.border[state].$value,
           web.field.background.$value,
-          3,
+          APCA_NON_TEXT,
         );
       }
 
@@ -338,7 +348,7 @@ describe('web design token port', () => {
           `${variant} focus.ring on ${surface}`,
           web.focus.ring.$value,
           web.surface[surface].$value,
-          3,
+          APCA_NON_TEXT,
         );
       }
     }
@@ -363,6 +373,6 @@ function assertContrast(
   background: ColorValue,
   minimum: number,
 ): void {
-  const ratio = new Color(foreground.hex).contrast(new Color(background.hex), 'WCAG21');
-  assert.ok(ratio >= minimum, `${name}: ${ratio.toFixed(2)} < ${minimum}`);
+  const lc = Math.abs(getAPCAContrast(foreground.hex, background.hex).lc);
+  assert.ok(lc >= minimum, `${name}: Lc ${lc.toFixed(1)} < ${minimum}`);
 }
