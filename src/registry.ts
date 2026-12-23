@@ -22,6 +22,8 @@ export interface Theme {
   id: string;
   /** Display name (VS Code theme name, terminal scheme name). */
   name: string;
+  /** Short display name for contexts that already show the brand. */
+  shortName: string;
   polarity: Polarity;
   /**
    * Port filename slug (`hatsune-miku-<slug>.*`). The flagship pair keeps
@@ -84,6 +86,7 @@ export const themes: readonly Theme[] = validate([
   {
     id: 'miku',
     name: 'Hatsune Miku',
+    shortName: 'Original Dark',
     polarity: 'dark',
     slug: 'dark',
     vscodeFilename: 'hatsune-miku-theme-color-theme.json',
@@ -98,6 +101,7 @@ export const themes: readonly Theme[] = validate([
   {
     id: 'snow-2026',
     name: 'Hatsune Miku (Snow Miku)',
+    shortName: 'Snow Miku 2026',
     polarity: 'light',
     slug: 'light',
     vscodeFilename: 'hatsune-miku-snow-color-theme.json',
@@ -112,6 +116,7 @@ export const themes: readonly Theme[] = validate([
   {
     id: 'snow-2024',
     name: 'Hatsune Miku (Snow Miku 2024)',
+    shortName: 'Snow Miku 2024',
     polarity: 'light',
     slug: 'snow-2024',
     vscodeFilename: 'hatsune-miku-snow-2024-color-theme.json',
@@ -125,6 +130,7 @@ export const themes: readonly Theme[] = validate([
   {
     id: 'mm-2025',
     name: 'Hatsune Miku (Magical Mirai 2025)',
+    shortName: 'Magical Mirai 2025',
     polarity: 'dark',
     slug: 'mm-2025',
     vscodeFilename: 'hatsune-miku-mm-2025-color-theme.json',

@@ -252,6 +252,39 @@ describe('web design token port', () => {
         preview,
         new RegExp(`href="\\./hatsune-miku-theme-${theme.slug}\\.tokens\\.json"`),
       );
+      assert.ok(
+        preview.includes(
+          `<input type="radio" name="theme" value="${theme.slug}" data-theme-label="${theme.shortName}">\n              <span>${theme.shortName}</span>`,
+        ),
+        `missing preview radio label for ${theme.slug} (${theme.shortName})`,
+      );
+      assert.ok(
+        preview.includes(
+          `<a href="./hatsune-miku-theme-${theme.slug}.tokens.json">${theme.shortName} DTCG tokens</a>`,
+        ),
+        `missing DTCG token link label for ${theme.slug} (${theme.shortName})`,
+      );
+    }
+
+    const expectedLabels = [
+      ['light', 'Snow Miku 2026'],
+      ['dark', 'Original Dark'],
+      ['snow-2024', 'Snow Miku 2024'],
+      ['mm-2025', 'Magical Mirai 2025'],
+    ] as const;
+    for (const [slug, label] of expectedLabels) {
+      assert.ok(
+        preview.includes(
+          `<input type="radio" name="theme" value="${slug}" data-theme-label="${label}">\n              <span>${label}</span>`,
+        ),
+        `expected preview radio label "${label}" for ${slug}`,
+      );
+      assert.ok(
+        preview.includes(
+          `<a href="./hatsune-miku-theme-${slug}.tokens.json">${label} DTCG tokens</a>`,
+        ),
+        `expected DTCG token link label "${label} DTCG tokens" for ${slug}`,
+      );
     }
   });
 

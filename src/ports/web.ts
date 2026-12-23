@@ -36,7 +36,7 @@ export const WEB_THEME_ARTIFACTS = {
 
 /** The registry-owned fields needed by the shared Web artifacts. */
 export interface WebTheme {
-  name: string;
+  shortName: string;
   slug: string;
   polarity: Polarity;
   flagship?: boolean;

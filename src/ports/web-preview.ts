@@ -108,21 +108,15 @@ function orderedPreviewThemes(allThemes: readonly WebTheme[]): WebTheme[] {
   return [light, dark, ...allThemes.filter(theme => !theme.flagship)];
 }
 
-function previewThemeLabel(theme: WebTheme): string {
-  if (theme.flagship) return theme.polarity === 'light' ? 'Light' : 'Dark';
-  return theme.name.match(/\((.+)\)$/)?.[1] ?? theme.name;
-}
-
 function renderThemeOption(theme: WebTheme): string {
-  const label = previewThemeLabel(theme);
   return `            <label class="theme-option">
-              <input type="radio" name="theme" value="${theme.slug}" data-theme-label="${label}">
-              <span>${label}</span>
+              <input type="radio" name="theme" value="${theme.slug}" data-theme-label="${theme.shortName}">
+              <span>${theme.shortName}</span>
             </label>`;
 }
 
 function renderTokenLink(theme: WebTheme): string {
-  return `          <li><a href="./${WEB_THEME_ARTIFACTS.token(theme.slug)}">${previewThemeLabel(theme)} DTCG tokens</a></li>`;
+  return `          <li><a href="./${WEB_THEME_ARTIFACTS.token(theme.slug)}">${theme.shortName} DTCG tokens</a></li>`;
 }
 
 const PREVIEW_STYLES = `
@@ -803,7 +797,7 @@ const PREVIEW_STYLES = `
 
     @media (min-width: 64rem) {
       .header-layout {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
         align-items: end;
         padding-block: 3rem;
       }

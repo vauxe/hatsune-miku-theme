@@ -7,20 +7,20 @@
 *Not a breath, not a heartbeat — just a voice.*
 *Ten thousand songs gave her a soul. A lifetime of love made it real.*
 
-A color theme traced from Hatsune Miku's character design. Dark and light variants, built with perceptual color science for readability and color vision accessibility. Full rationale in [`docs/DESIGN.md`](docs/DESIGN.md) (dark), [`docs/DESIGN-LIGHT.md`](docs/DESIGN-LIGHT.md) (light — Snow Miku 2026), [`docs/DESIGN-SNOW-2024.md`](docs/DESIGN-SNOW-2024.md) (light — Snow Miku 2024), and [`docs/DESIGN-MM-2025.md`](docs/DESIGN-MM-2025.md) (dark — Magical Mirai 2025).
+A color theme traced from Hatsune Miku's character design. Dark and light variants, built with perceptual color science for readability and color vision accessibility. Full rationale in [`docs/DESIGN.md`](docs/DESIGN.md) (Original Dark), [`docs/DESIGN-LIGHT.md`](docs/DESIGN-LIGHT.md) (light — Snow Miku 2026), [`docs/DESIGN-SNOW-2024.md`](docs/DESIGN-SNOW-2024.md) (light — Snow Miku 2024), and [`docs/DESIGN-MM-2025.md`](docs/DESIGN-MM-2025.md) (dark — Magical Mirai 2025).
 
 Available for VS Code, the Web, Neovim, Helix, Zed, Sublime Text, and popular terminal emulators.
 
 ## Preview
 
 <div align="center">
-  <img src="images/example-dark.jpg" alt="Hatsune Miku Theme — Dark" width="800">
-  <p><strong>Dark — Hatsune Miku</strong></p>
-  <img src="images/example-light.jpg" alt="Hatsune Miku Theme — Light (Snow Miku 2026)" width="800">
-  <p><strong>Light — Snow Miku 2026</strong></p>
+  <img src="images/example-dark.jpg" alt="Hatsune Miku Theme — Original Dark" width="800">
+  <p><strong>Original Dark</strong></p>
+  <img src="images/example-light.jpg" alt="Hatsune Miku Theme — Snow Miku 2026" width="800">
+  <p><strong>Snow Miku 2026</strong></p>
 </div>
 
-Explore all four themes — **Dark**, **Snow Miku 2026**, **Snow Miku 2024**, and **Magical Mirai 2025** — side-by-side in the [live Web preview](https://vauxe.github.io/hatsune-miku-theme/ports/web/preview.html) ([`ports/web/preview.html`](ports/web/preview.html)).
+Explore all four themes — **Original Dark**, **Snow Miku 2026**, **Snow Miku 2024**, and **Magical Mirai 2025** — side-by-side in the [live Web preview](https://vauxe.github.io/hatsune-miku-theme/ports/web/preview.html) ([`ports/web/preview.html`](ports/web/preview.html)).
 
 ## Install
 
@@ -65,12 +65,12 @@ main {
 }
 ```
 
-Without `data-hm-theme`, the CSS follows `prefers-color-scheme` with Snow Miku 2026 as the light fallback and the original Hatsune Miku theme as the dark fallback. Set `data-hm-theme` on `<html>` or a container to choose or scope a theme; remove the attribute to follow the system again.
+Without `data-hm-theme`, the CSS follows `prefers-color-scheme` with Snow Miku 2026 as the light fallback and Original Dark as the dark fallback. Set `data-hm-theme` on `<html>` or a container to choose or scope a theme; remove the attribute to follow the system again.
 
 | `data-hm-theme` value | Theme |
 |---|---|
 | `light` | Snow Miku 2026 |
-| `dark` | Original Hatsune Miku |
+| `dark` | Original Dark |
 | `snow-2024` | Snow Miku 2024 |
 | `mm-2025` | Magical Mirai 2025 |
 
@@ -91,23 +91,23 @@ The adjacent `.tokens.json` file for each theme uses the Design Tokens Community
 
 ### Neovim
 
-Copy the [dark](ports/neovim/hatsune-miku-dark.lua), [light](ports/neovim/hatsune-miku-light.lua), [Snow Miku 2024](ports/neovim/hatsune-miku-snow-2024.lua), or [Magical Mirai 2025](ports/neovim/hatsune-miku-mm-2025.lua) file to `~/.config/nvim/colors/`, then run `:colorscheme hatsune-miku-dark` (or the matching name).
+Copy the [Original Dark](ports/neovim/hatsune-miku-dark.lua), [Snow Miku 2026](ports/neovim/hatsune-miku-light.lua), [Snow Miku 2024](ports/neovim/hatsune-miku-snow-2024.lua), or [Magical Mirai 2025](ports/neovim/hatsune-miku-mm-2025.lua) file to `~/.config/nvim/colors/`, then run `:colorscheme hatsune-miku-dark` (or the matching name).
 
 ### Helix
 
-Copy the [dark](ports/helix/hatsune-miku-dark.toml), [light](ports/helix/hatsune-miku-light.toml), [Snow Miku 2024](ports/helix/hatsune-miku-snow-2024.toml), or [Magical Mirai 2025](ports/helix/hatsune-miku-mm-2025.toml) file to `~/.config/helix/themes/`, then set `theme = "hatsune-miku-dark"` (or the matching name) in `config.toml`.
+Copy the [Original Dark](ports/helix/hatsune-miku-dark.toml), [Snow Miku 2026](ports/helix/hatsune-miku-light.toml), [Snow Miku 2024](ports/helix/hatsune-miku-snow-2024.toml), or [Magical Mirai 2025](ports/helix/hatsune-miku-mm-2025.toml) file to `~/.config/helix/themes/`, then set `theme = "hatsune-miku-dark"` (or the matching name) in `config.toml`.
 
 ### Zed
 
-Copy the [dark](ports/zed/hatsune-miku-dark.json), [light](ports/zed/hatsune-miku-light.json), [Snow Miku 2024](ports/zed/hatsune-miku-snow-2024.json), or [Magical Mirai 2025](ports/zed/hatsune-miku-mm-2025.json) file to `~/.config/zed/themes/`.
+Copy the [Original Dark](ports/zed/hatsune-miku-dark.json), [Snow Miku 2026](ports/zed/hatsune-miku-light.json), [Snow Miku 2024](ports/zed/hatsune-miku-snow-2024.json), or [Magical Mirai 2025](ports/zed/hatsune-miku-mm-2025.json) file to `~/.config/zed/themes/`.
 
 ### Sublime Text
 
-Copy the [dark](ports/sublime/hatsune-miku-dark.sublime-color-scheme), [light](ports/sublime/hatsune-miku-light.sublime-color-scheme), [Snow Miku 2024](ports/sublime/hatsune-miku-snow-2024.sublime-color-scheme), or [Magical Mirai 2025](ports/sublime/hatsune-miku-mm-2025.sublime-color-scheme) file to `Packages/User/`.
+Copy the [Original Dark](ports/sublime/hatsune-miku-dark.sublime-color-scheme), [Snow Miku 2026](ports/sublime/hatsune-miku-light.sublime-color-scheme), [Snow Miku 2024](ports/sublime/hatsune-miku-snow-2024.sublime-color-scheme), or [Magical Mirai 2025](ports/sublime/hatsune-miku-mm-2025.sublime-color-scheme) file to `Packages/User/`.
 
 ### Terminal Emulators
 
-Pre-built configs for the dark, light, Snow Miku 2024, and Magical Mirai 2025 variants:
+Pre-built configs for the Original Dark, Snow Miku 2026, Snow Miku 2024, and Magical Mirai 2025 variants:
 
 | Terminal | Setup |
 |---|---|
